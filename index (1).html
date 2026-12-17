@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>Ninja Gaiden — Act 1-1: Destined Meeting · 2.5D Remaster</title>
+<style>
+  :root{--cyan:#7ce9ff;--pink:#ff4e9a;--gold:#ffd37a;--ink:#07101e}
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050912;color:#e8f7ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+  #game{position:fixed;inset:0;display:block;width:100%;height:100%;outline:none}
+  #vignette{pointer-events:none;position:fixed;inset:0;background:radial-gradient(ellipse at 50% 48%,transparent 45%,rgba(1,5,14,.3) 100%),linear-gradient(0deg,rgba(2,8,18,.4),transparent 34%,rgba(8,10,28,.12));z-index:2}
+  #hud{position:fixed;z-index:4;inset:18px 22px auto;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;pointer-events:none;text-shadow:0 2px 10px #000}
+  .hud-panel{background:linear-gradient(135deg,rgba(5,14,29,.84),rgba(13,23,44,.55));border:1px solid rgba(125,225,255,.24);box-shadow:0 0 24px rgba(32,153,210,.1),inset 0 0 18px rgba(43,172,255,.05);backdrop-filter:blur(8px);padding:10px 13px;border-radius:5px;min-width:170px}
+  .hud-title{font-size:10px;letter-spacing:.22em;color:#89dff5;text-transform:uppercase;margin-bottom:7px;font-weight:800}
+  .hearts{display:flex;gap:5px}.heart{width:19px;height:8px;background:#183144;border:1px solid #33586c;transform:skewX(-18deg)}.heart.on{background:linear-gradient(90deg,#ff467e,#ff9c9c);border-color:#ff9aa9;box-shadow:0 0 9px #ff467e}
+  .meter{height:7px;background:#0b1b2c;border:1px solid #294960;overflow:hidden;margin-top:5px;width:150px}.meter>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#48c9f5,#a6f6ff);box-shadow:0 0 12px #46d4ff;transition:width .12s}
+  .hud-value{font-size:17px;font-weight:850;letter-spacing:.08em;color:#f7fbff;font-variant-numeric:tabular-nums}
+  .hud-small{font-size:10px;letter-spacing:.12em;color:#9fb8c9;margin-top:3px}
+  #rightHud{display:flex;gap:10px;text-align:right}.rightbox{min-width:110px}
+  #mission{position:fixed;z-index:4;left:50%;top:18px;transform:translateX(-50%);text-align:center;pointer-events:none;text-shadow:0 2px 10px #000}
+  #mission strong{display:block;font-size:11px;letter-spacing:.25em;color:#d9f8ff;text-transform:uppercase}
+  #mission span{font-size:9px;letter-spacing:.2em;color:#8eb1c7}
+  #hint{position:fixed;z-index:4;left:50%;bottom:18px;transform:translateX(-50%);font-size:10px;letter-spacing:.12em;color:rgba(202,233,247,.75);white-space:nowrap;text-shadow:0 2px 8px #000;pointer-events:none}
+  #overlay{position:fixed;z-index:10;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(110deg,rgba(2,7,18,.88),rgba(6,10,24,.72)),radial-gradient(ellipse at 50% 45%,rgba(29,91,129,.32),transparent 56%);backdrop-filter:blur(7px)}
+  #overlay.hidden{display:none}
+  .title-card{width:min(560px,calc(100vw - 34px));padding:36px 34px 30px;border:1px solid rgba(126,221,255,.38);background:linear-gradient(145deg,rgba(5,14,29,.94),rgba(10,20,38,.86));box-shadow:0 25px 100px rgba(0,0,0,.6),0 0 55px rgba(24,154,208,.14);text-align:center;position:relative}
+  .title-card:before,.title-card:after{content:"";position:absolute;width:32px;height:32px;border-color:var(--pink);border-style:solid}.title-card:before{left:-1px;top:-1px;border-width:2px 0 0 2px}.title-card:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+  .eyebrow{font-size:10px;letter-spacing:.42em;color:#81dff8;font-weight:800;margin-bottom:15px}
+  h1{font-size:clamp(31px,6vw,54px);line-height:.95;letter-spacing:-.045em;margin:0;color:#f1fbff;text-transform:uppercase;text-shadow:0 0 24px rgba(89,209,255,.28)}
+  h1 em{font-style:normal;color:#ff5b9e}
+  .subtitle{font-size:11px;letter-spacing:.3em;color:#a7c5d8;margin:13px 0 22px;text-transform:uppercase}
+  .intro{font-size:13px;line-height:1.75;color:#bfd0df;max-width:430px;margin:0 auto 23px}
+  .controls{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px;text-align:left;max-width:400px;margin:0 auto 25px}
+  .controls div{font-size:11px;color:#9bb8ca}.key{display:inline-block;min-width:22px;padding:3px 6px;margin-right:6px;border:1px solid #477087;border-bottom-width:2px;border-radius:3px;color:#dbf6ff;text-align:center;font-weight:800;font-size:10px;background:#0b1c2e}
+  button{appearance:none;border:1px solid #8ceaff;background:linear-gradient(100deg,#0d88b5,#3ab9cf);color:#06131f;font-size:12px;font-weight:950;letter-spacing:.25em;text-transform:uppercase;padding:13px 32px;cursor:pointer;box-shadow:0 0 25px rgba(40,187,230,.26);transition:transform .15s,filter .15s}
+  button:hover{filter:brightness(1.18);transform:translateY(-2px)}button:active{transform:translateY(1px)}
+  .foot{font-size:9px;letter-spacing:.16em;color:#65869b;margin-top:18px;text-transform:uppercase}
+  #toast{position:fixed;z-index:8;top:90px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;color:#b9f4ff;text-shadow:0 0 15px #48c9f5;opacity:0;transition:opacity .2s;pointer-events:none}
+  @media(max-width:650px){#hud{inset:10px;gap:6px}.hud-panel{padding:7px 8px;min-width:0}.hud-value{font-size:14px}.meter{width:95px}#rightHud{gap:5px}.rightbox{min-width:68px}.hud-title{font-size:8px}#mission{top:auto;bottom:48px}#hint{bottom:12px;font-size:8px}.title-card{padding:27px 17px}.controls{gap:7px}.intro{font-size:12px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="vignette"></div>
+<div id="hud">
+  <div class="hud-panel">
+    <div class="hud-title">Player HP</div><div class="hearts" id="hearts"></div>
+    <div class="hud-title" style="margin-top:9px">Spiritual Strength</div>
+    <div class="meter"><i id="spiritFill"></i></div>
+    <div class="hud-small"><span id="spiritValue">5</span> / 10 SHURIKEN</div>
+  </div>
+  <div id="mission"><strong>ACT 1-1 · DESTINED MEETING</strong><span>THE CITY NEVER SLEEPS</span></div>
+  <div id="rightHud">
+    <div class="hud-panel rightbox"><div class="hud-title">Score</div><div class="hud-value" id="score">000000</div></div>
+    <div class="hud-panel rightbox"><div class="hud-title">Timer</div><div class="hud-value" id="timer">180</div></div>
+  </div>
+</div>
+<div id="hint">MOVE A/D · JUMP Z / SPACE · SWORD X / J · SHURIKEN C / K · WALL-JUMP Z</div>
+<div id="toast"></div>
+<div id="overlay">
+  <div class="title-card">
+    <div class="eyebrow">TECMO CLASSIC · NEO-NOIR REMASTER</div>
+    <h1>NINJA <em>GAIDEN</em></h1>
+    <div class="subtitle">Act 1-1 · Destined Meeting</div>
+    <p class="intro" id="introText">A lone shinobi crosses a rain-soaked city. Cut through the patrols, break the hanging lanterns, and reach the far end of the street.</p>
+    <div class="controls">
+      <div><span class="key">A / D</span> Move</div><div><span class="key">Z / SPACE</span> Jump / Wall-jump</div>
+      <div><span class="key">S</span> Crouch</div><div><span class="key">X / J</span> Dragon Sword</div>
+      <div><span class="key">C / K</span> Shuriken</div><div><span class="key">↑ / W</span> Jump</div>
+    </div>
+    <button id="startBtn">Start Mission</button>
+    <div class="foot">Best experienced with sound · Chrome / Desktop</div>
+  </div>
+</div>
+<script type="module">
+import * as THREE from 'https://esm.sh/three@0.170.0';
+
+// -----------------------------------------------------------------------------
+//  NINJA GAIDEN · ACT 1-1 — compact single-file 2.5D browser remaster prototype
+//  Gameplay coordinates: X = side-scrolling, Y = height, Z = locked at 0.
+//  Background architecture lives on negative Z layers for cinematic parallax.
+// -----------------------------------------------------------------------------
+
+const canvas = document.querySelector('#game');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.7));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.22;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x070d1b);
+scene.fog = new THREE.FogExp2(0x10172a, 0.0125);
+const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.1, 220);
+camera.position.set(0, 8.4, 20.5);
+camera.lookAt(0, 2, 0);
+
+const clock = new THREE.Clock();
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const rand=(a,b)=>a+Math.random()*(b-a);
+const mat=(color,roughness=.7,metalness=.05,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
+const boxGeo=new THREE.BoxGeometry(1,1,1);
+const sphereGeo=new THREE.SphereGeometry(1,8,6);
+const unitPlane=new THREE.PlaneGeometry(1,1);
+
+// Lights: cool moonlight plus a low, moody city fill.
+scene.add(new THREE.AmbientLight(0x6e87bd,0.38));
+const moon=new THREE.DirectionalLight(0x9bbcff,2.0); moon.position.set(-9,18,12); moon.castShadow=true;
+moon.shadow.mapSize.set(2048,2048); moon.shadow.camera.left=-32; moon.shadow.camera.right=32; moon.shadow.camera.top=24; moon.shadow.camera.bottom=-20; moon.shadow.bias=-0.00035; moon.shadow.radius=3;
+scene.add(moon);
+const fill=new THREE.HemisphereLight(0x4b76a3,0x10101e,0.48); scene.add(fill);
+
+// Reusable mesh helper.
+function cube(parent, position, scale, material, cast=true, receive=true){
+  const m=new THREE.Mesh(boxGeo,material); m.position.set(...position); m.scale.set(...scale); m.castShadow=cast; m.receiveShadow=receive; parent.add(m); return m;
+}
+function addNeonLight(x,y,z,color,intensity=3,range=9){const l=new THREE.PointLight(color,intensity,range,2);l.position.set(x,y,z);scene.add(l);return l;}
+
+// --- Wet street / foreground -------------------------------------------------
+const asphalt=mat(0x111a2a,.2,.48,{color:0x172236});
+const sidewalk=mat(0x293348,.58,.2);
+const curbMat=mat(0x69748a,.42,.35);
+const road=cube(scene,[105,-.38,0],[245,.65,48],asphalt,false,true);
+const walk=cube(scene,[105,-.035,2.1],[245,.2,4.2],sidewalk,true,true);
+cube(scene,[105,.055,0.0],[245,.17,1.25],curbMat,false,true);
+// Road markings and puddle-like wet glints.
+const laneMat=new THREE.MeshStandardMaterial({color:0x8293ad,roughness:.22,metalness:.35,transparent:true,opacity:.25});
+for(let x=-15;x<245;x+=13) cube(scene,[x,-.035,-1.25],[5,.015,.08],laneMat,false,false);
+const puddleMat=new THREE.MeshStandardMaterial({color:0x4d9bb9,roughness:.08,metalness:.55,transparent:true,opacity:.21});
+for(let i=0;i<85;i++){
+  const p=cube(scene,[rand(-12,235),-.035,rand(-10,8)],[rand(.25,2.3),.012,rand(.12,.65)],puddleMat,false,false); p.rotation.y=rand(-.35,.35);
+}
+
+// --- Deep parallax skyline ---------------------------------------------------
+const buildingMats=[mat(0x11182a,.86,.12),mat(0x171d32,.82,.18),mat(0x20243a,.8,.15),mat(0x0b1424,.9,.1)];
+const windowMats=[new THREE.MeshStandardMaterial({color:0xffd47c,emissive:0xffb84a,emissiveIntensity:1.8,roughness:.45}),new THREE.MeshStandardMaterial({color:0x43b9d2,emissive:0x168daf,emissiveIntensity:1.35,roughness:.4}),new THREE.MeshStandardMaterial({color:0xff6fae,emissive:0xc92270,emissiveIntensity:1.15,roughness:.45})];
+function makeSignTexture(text,color='#ff5eae'){
+  const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');
+  g.clearRect(0,0,512,128);g.fillStyle='rgba(7,12,26,.82)';g.fillRect(0,0,512,128);g.strokeStyle=color;g.lineWidth=5;g.strokeRect(5,5,502,118);
+  g.shadowColor=color;g.shadowBlur=22;g.fillStyle=color;g.font='900 58px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(text,256,65);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+const signDefs=[['夜の街','#ff5b9e'],['龍 · DRAGON','#74e8ff'],['OPEN 24H','#ffc875'],['忍','#ff70ab'],['TOKYO EXPRESS','#6de5f7']];
+const signs=[];
+// Window geometry is batched into three instanced draw calls (one per emissive tint).
+const windowInstances=windowMats.map(m=>new THREE.InstancedMesh(boxGeo,m,1200));
+const windowCounts=[0,0,0], windowDummy=new THREE.Object3D();
+for(let layer=0;layer<3;layer++){
+  const z=-5-layer*5.6, spacing=18+layer*5, start=-20-layer*6;
+  for(let x=start;x<260;x+=spacing){
+    const h=rand(10,23)*(layer===0?1:.9), w=rand(10,16);
+    const b=cube(scene,[x,h/2-0.2,z],[w,h,2.8],buildingMats[Math.floor(rand(0,buildingMats.length))],true,false);
+    b.position.z=z;
+    // Windows as a modest number of emissive instanced quads per building.
+    const count=Math.floor(rand(12,30));
+    for(let j=0;j<count;j++){
+      const wx=x+rand(-w*.42,w*.42), wy=rand(1,h-.8), k=Math.floor(rand(0,windowMats.length));
+      windowDummy.position.set(wx,wy,z+1.43);windowDummy.scale.set(rand(.25,.65),rand(.35,.8),.035);windowDummy.updateMatrix();
+      windowInstances[k].setMatrixAt(windowCounts[k]++,windowDummy.matrix);
+    }
+    if(Math.random()<.7){
+      const def=signDefs[Math.floor(rand(0,signDefs.length))], tex=makeSignTexture(def[0],def[1]);
+      const sm=new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,toneMapped:false});
+      const sign=new THREE.Mesh(unitPlane,sm);sign.position.set(x+rand(-2,2),Math.min(h-2,rand(4,8)),z+1.65);sign.scale.set(rand(3,5),1.1,1);scene.add(sign);signs.push(sign);
+      if(layer===0 && signs.length<=4) addNeonLight(sign.position.x,sign.position.y,sign.position.z,def[1]==='#74e8ff'?0x36dfff:0xff4e9a,1.1,7);
+    }
+  }
+}
+for(let i=0;i<windowInstances.length;i++){windowInstances[i].count=windowCounts[i];windowInstances[i].instanceMatrix.needsUpdate=true;windowInstances[i].frustumCulled=false;scene.add(windowInstances[i]);}
+// Overhead cables: dark curves on the skyline plane.
+const cableMat=new THREE.LineBasicMaterial({color:0x17253a,transparent:true,opacity:.85});
+for(let z of [-4.8,-10.5,-16]){
+  const pts=[];for(let x=-20;x<=255;x+=8)pts.push(new THREE.Vector3(x,7.3+Math.sin(x*.05+z)*.7,z));
+  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),cableMat);scene.add(line);
+}
+
+// --- Street props: lamps, bins, signs, awnings --------------------------------
+const poleMat=mat(0x252b3c,.45,.65), lampMat=new THREE.MeshStandardMaterial({color:0xffc878,emissive:0xff9d3c,emissiveIntensity:2.2,roughness:.22});
+const streetLights=[];
+for(let x=8;x<240;x+=25){
+  const pole=cube(scene,[x,3.1,3.2],[.16,6.2,.16],poleMat,true,true);
+  const arm=cube(scene,[x+.75,5.95,3.2],[1.55,.14,.16],poleMat,true,false);arm.rotation.z=-.16;
+  const bulb=cube(scene,[x+1.25,5.72,3.2],[.72,.18,.42],lampMat,false,false);
+  const light=new THREE.PointLight(0xffa84d,2.3,11,2);light.position.set(x+1.1,5.4,2.6);if(Math.round((x-8)/25)%2===0){scene.add(light);streetLights.push({light,bulb});}
+}
+const binMat=mat(0x263448,.4,.5), binLid=mat(0x66778a,.35,.65);
+for(let x=16;x<240;x+=39){
+  cube(scene,[x,0.75,4.1],[1.1,1.5,.85],binMat,true,true);cube(scene,[x,.15,4.1],[1.16,.18,.9],binLid,true,false);cube(scene,[x,.8,3.66],[.5,.35,.04],mat(0x101c2a,.3,.4),false,false);
+}
+// A few shop awnings and wall planes near the playable lane.
+const wallMat=mat(0x34374b,.84,.12);
+const wallDefs=[{x:34,h:7.4,w:1.0},{x:69,h:5.8,w:1.1},{x:111,h:8.2,w:1.0},{x:151,h:6.5,w:1.1}];
+for(const w of wallDefs){
+  const wall=cube(scene,[w.x,w.h/2,-.05],[w.w,w.h,2.2],wallMat,true,true);
+  cube(scene,[w.x,w.h+.25,-.05],[w.w+1.3,.5,3.0],mat(0x1b263c,.52,.25),true,false);
+}
+for(let x=43;x<225;x+=54){
+  cube(scene,[x,4.2,2.8],[8,.22,2.6],mat(0x172239,.45,.4),true,false);
+  cube(scene,[x,4.06,1.47],[7.8,.12,.08],mat(0xff6b9d,.3,.15,{emissive:0x9f2659,emissiveIntensity:1.3}),false,false);
+}
+// Exit frame marks the end of the playable street.
+const exitMetal=mat(0x3a526b,.35,.7), exitGlow=new THREE.MeshStandardMaterial({color:0x75edff,emissive:0x30bce8,emissiveIntensity:2.1,roughness:.25});
+cube(scene,[218.2,3.1,-.6],[.42,6.2,.6],exitMetal,true,false);cube(scene,[224.8,3.1,-.6],[.42,6.2,.6],exitMetal,true,false);cube(scene,[221.5,6.15,-.6],[7.1,.42,.6],exitMetal,true,false);
+cube(scene,[221.5,5.95,.02],[5.8,.12,.08],exitGlow,false,false);
+
+// --- Rain: one dynamic Points draw call -------------------------------------
+const RAIN_COUNT=1450, rainPositions=new Float32Array(RAIN_COUNT*3), rainGeom=new THREE.BufferGeometry();
+for(let i=0;i<RAIN_COUNT;i++){
+  rainPositions[i*3]=rand(-35,35);rainPositions[i*3+1]=rand(0,24);rainPositions[i*3+2]=rand(-8,10);
+}
+rainGeom.setAttribute('position',new THREE.BufferAttribute(rainPositions,3));
+const rain=new THREE.Points(rainGeom,new THREE.PointsMaterial({color:0x9bcaff,size:.075,transparent:true,opacity:.56,depthWrite:false}));scene.add(rain);
+const splashPositions=new Float32Array(240*3), splashGeom=new THREE.BufferGeometry();
+splashGeom.setAttribute('position',new THREE.BufferAttribute(splashPositions,3));
+const splashes=new THREE.Points(splashGeom,new THREE.PointsMaterial({color:0x82dfff,size:.07,transparent:true,opacity:.65,depthWrite:false}));scene.add(splashes);
+const splashLife=new Float32Array(240);for(let i=0;i<240;i++)splashLife[i]=rand(0,1);
+
+// --- Character builder -------------------------------------------------------
+const navy=mat(0x102d52,.56,.28), navyLight=mat(0x1c4776,.5,.25), maskMat=mat(0x101b2d,.65,.05), skin=mat(0xc98d79,.8,.05), red=mat(0xb82d53,.42,.18,{emissive:0x300512,emissiveIntensity:.25}), steel=mat(0xc6e9f6,.22,.8,{emissive:0x245a80,emissiveIntensity:.35}), darkSteel=mat(0x35475f,.3,.75);
+function createNinja(isEnemy=false){
+  const root=new THREE.Group();root.position.z=0;
+  const body=new THREE.Group();root.add(body);
+  const tunic=cube(body,[0,1.05,0],[.72,.95,.42],isEnemy?mat(0x762b3b,.65,.12):navy,true,true);
+  const chest=cube(body,[0,1.15,.225],[.42,.58,.05],isEnemy?mat(0x9b4350,.55,.1):navyLight,false,false);
+  const belt=cube(body,[0,.73,.02],[.78,.12,.47],isEnemy?mat(0x342b38):red,false,false);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.34,9,7),isEnemy?skin:maskMat);head.position.y=1.78;head.scale.set(1,.94,.82);head.castShadow=true;body.add(head);
+  const face=cube(body,[.13,1.72,.28],[.37,.13,.08],isEnemy?skin:maskMat,false,false);
+  const headband=cube(body,[-.02,2.0,.02],[.7,.12,.48],isEnemy?red:red,false,false);
+  const bandTail=cube(body,[-.47,1.98,-.03],[.45,.09,.16],red,false,false);bandTail.rotation.z=.2;
+  const armL=new THREE.Group(),armR=new THREE.Group();armL.position.set(-.43,1.38,0);armR.position.set(.43,1.38,0);body.add(armL,armR);
+  for(const [g,sgn] of [[armL,-1],[armR,1]]){
+    const sleeve=cube(g,[sgn*.12,-.19,0],[.29,.63,.32],isEnemy?mat(0x542a39):navyLight,true,true);sleeve.rotation.z=sgn*.24;
+    const glove=new THREE.Mesh(sphereGeo,isEnemy?skin:navy);glove.position.set(sgn*.18,-.49,.04);glove.scale.set(.17,.15,.18);g.add(glove);
+  }
+  const legL=new THREE.Group(),legR=new THREE.Group();legL.position.set(-.22,.65,0);legR.position.set(.22,.65,0);body.add(legL,legR);
+  for(const [g,sgn] of [[legL,-1],[legR,1]]){
+    cube(g,[0,-.28,0],[.29,.65,.34],isEnemy?mat(0x392b3a):navy,true,true);
+    cube(g,[.06,-.56,.12],[.48,.18,.55],isEnemy?mat(0x171b2b):darkSteel,true,true);
+  }
+  // Red scarf with two flexible ribbon-like tails.
+  const scarf=cube(body,[-.03,1.49,-.25],[.78,.19,.13],red,false,false);scarf.rotation.z=-.12;
+  const tail1=cube(body,[-.7,1.5,-.27],[.83,.14,.12],red,false,false);tail1.rotation.z=.2;
+  const tail2=cube(body,[-.92,1.3,-.24],[.64,.11,.1],red,false,false);tail2.rotation.z=-.2;
+  // Sword on back/hand.
+  const sword=new THREE.Group();body.add(sword);sword.position.set(.5,1.18,-.08);sword.rotation.z=-.65;
+  cube(sword,[0,.43,0],[.12,.78,.12],steel,false,false);
+  cube(sword,[0,.02,0],[.24,.12,.16],red,false,false);
+  cube(sword,[0,-.17,0],[.1,.28,.1],darkSteel,false,false);
+  root.userData={body,armL,armR,legL,legR,tail1,tail2,scarf,sword,face,headband,weapon:null,walk:0,isEnemy};
+  return root;
+}
+const player=createNinja(false);scene.add(player);player.position.set(2,0,0);
+
+// Sword slash visual: a glowing short torus arc in the X-Y gameplay plane.
+const slashMat=new THREE.MeshBasicMaterial({color:0xa8f4ff,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+const slashMesh=new THREE.Mesh(new THREE.TorusGeometry(1.05,.045,6,28,Math.PI*1.1),slashMat);slashMesh.position.set(0,1.35,.48);slashMesh.visible=false;scene.add(slashMesh);
+const slashGlow=new THREE.Mesh(new THREE.TorusGeometry(1.03,.12,5,28,Math.PI*1.08),new THREE.MeshBasicMaterial({color:0x46baff,transparent:true,opacity:.16,blending:THREE.AdditiveBlending,depthWrite:false}));slashGlow.position.copy(slashMesh.position);slashGlow.visible=false;scene.add(slashGlow);
+
+// --- Platforms / enemies / collectibles ------------------------------------
+const platformMat=mat(0x41475b,.55,.28);
+const platforms=[{x:54,y:3.4,w:8,d:2.7},{x:92,y:4.05,w:8,d:2.7},{x:138,y:3.5,w:10,d:2.8},{x:180,y:4.2,w:8,d:2.7}];
+for(const p of platforms){
+  cube(scene,[p.x,p.y-.18,-.2],[p.w,.36,p.d],platformMat,true,true);
+  cube(scene,[p.x,p.y+.035,1.12],[p.w,.07,.12],mat(0x8c647a,.36,.35,{emissive:0x39142b,emissiveIntensity:.5}),false,false);
+}
+const enemies=[];
+function addEnemy(x,y=0,type='knife',range=4){
+  const model=createNinja(true);model.position.set(x,y,0);model.scale.setScalar(type==='bomb'?.92:1);scene.add(model);
+  const e={model,x,y,type,range,dir:Math.random()<.5?-1:1,alive:true,throwCd:rand(1.7,3.4),baseX:x,hit:0};
+  if(type==='knife'){
+    const knife=cube(model.userData.armR,[.22,-.45,.23],[.08,.55,.08],steel,false,false);knife.rotation.z=-.8;e.knife=knife;
+  }else{
+    e.model.userData.sword.visible=false;
+    e.bombHand=cube(model.userData.armR,[.2,-.42,.15],[.2,.23,.2],mat(0x252b39,.35,.3),false,false);
+  }
+  enemies.push(e);return e;
+}
+addEnemy(18,0,'knife',4);addEnemy(48,0,'knife',4);addEnemy(54,3.4,'bomb',0);addEnemy(84,0,'knife',5);addEnemy(119,0,'knife',5);addEnemy(138,3.5,'bomb',0);addEnemy(168,0,'knife',5);addEnemy(202,0,'knife',6);
+const projectiles=[];
+const bombMat=mat(0x242b39,.45,.3,{emissive:0x8c381e,emissiveIntensity:.35});
+const shurikenMat=new THREE.MeshStandardMaterial({color:0xd9f7ff,metalness:.9,roughness:.16,emissive:0x2b7da1,emissiveIntensity:.45});
+function makeShurikenMesh(){
+  const g=new THREE.Group();
+  const shape=new THREE.Shape();shape.moveTo(0,.58);shape.lineTo(.13,.14);shape.lineTo(.52,0);shape.lineTo(.13,-.14);shape.lineTo(0,-.58);shape.lineTo(-.13,-.14);shape.lineTo(-.52,0);shape.lineTo(-.13,.14);shape.closePath();
+  const blade=new THREE.Mesh(new THREE.ShapeGeometry(shape),shurikenMat);blade.position.z=.035;g.add(blade);
+  const center=new THREE.Mesh(new THREE.CircleGeometry(.13,10),darkSteel);center.position.z=.05;g.add(center);return g;
+}
+const lanterns=[];
+const lanternMat=new THREE.MeshStandardMaterial({color:0xffc77d,emissive:0xff8c31,emissiveIntensity:1.9,roughness:.35});
+for(let x of [25,76,103,158,190]){
+  const group=new THREE.Group();group.position.set(x,4.1,1.5);scene.add(group);
+  cube(group,[0,0,0],[.62,.95,.5],lanternMat,true,false);
+  cube(group,[0,.54,0],[.78,.12,.62],darkSteel,false,false);cube(group,[0,-.54,0],[.78,.12,.62],darkSteel,false,false);
+  const glow=new THREE.PointLight(0xff9d45,1.1,5);glow.position.set(0,0,.4);group.add(glow);
+  lanterns.push({group,alive:true,x,y:4.1});
+}
+const pickups=[];
+function dropPickup(x,y){
+  const orb=new THREE.Mesh(new THREE.OctahedronGeometry(.28,0),new THREE.MeshStandardMaterial({color:0x7bfbff,emissive:0x27bde7,emissiveIntensity:2,metalness:.25,roughness:.2}));orb.position.set(x,y,.1);scene.add(orb);pickups.push({mesh:orb,life:12,baseY:y});
+}
+
+// --- Combat sparks: buffered particle points --------------------------------
+const SPARK_MAX=180, sparkPos=new Float32Array(SPARK_MAX*3), sparkCol=new Float32Array(SPARK_MAX*3), sparkGeom=new THREE.BufferGeometry();
+sparkGeom.setAttribute('position',new THREE.BufferAttribute(sparkPos,3));sparkGeom.setAttribute('color',new THREE.BufferAttribute(sparkCol,3));
+const sparkPoints=new THREE.Points(sparkGeom,new THREE.PointsMaterial({size:.14,vertexColors:true,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(sparkPoints);
+const sparks=[];
+function burst(x,y,z,count=22,color=0x7feaff){
+  const c=new THREE.Color(color);for(let i=0;i<count;i++)sparks.push({x,y,z,vx:rand(-5,5),vy:rand(-1,6),vz:rand(-2,2),life:rand(.22,.55),max:.55,color:c.clone()});
+}
+function updateSparks(dt){
+  let n=0;for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.life-=dt;if(s.life<=0){sparks.splice(i,1);continue;}s.x+=s.vx*dt;s.y+=s.vy*dt;s.z+=s.vz*dt;s.vy-=13*dt;s.vx*=.985;
+    if(n<SPARK_MAX){sparkPos[n*3]=s.x;sparkPos[n*3+1]=s.y;sparkPos[n*3+2]=s.z;sparkCol[n*3]=s.color.r;sparkCol[n*3+1]=s.color.g;sparkCol[n*3+2]=s.color.b;n++;}}
+  for(let i=n;i<SPARK_MAX;i++){sparkPos[i*3]=0;sparkPos[i*3+1]=-100;sparkPos[i*3+2]=0;sparkCol[i*3]=sparkCol[i*3+1]=sparkCol[i*3+2]=0;}
+  sparkGeom.attributes.position.needsUpdate=true;sparkGeom.attributes.color.needsUpdate=true;sparkGeom.setDrawRange(0,Math.max(n,1));
+}
+
+// --- Game state --------------------------------------------------------------
+const state={running:false,gameOver:false,score:0,hp:5,spirit:5,timer:180,hitStop:0,shake:0,worldEnd:222,toast:0};
+const playerState={vx:0,vy:0,onGround:true,wallCling:false,wallSide:0,facing:1,crouch:false,invuln:0,attackCd:0,attackTime:0,throwCd:0,anim:0,groundY:0,footTimer:0};
+const keys={};let prevJump=false,prevAttack=false,prevThrow=false;
+const overlay=document.querySelector('#overlay'), startBtn=document.querySelector('#startBtn'), introText=document.querySelector('#introText');
+const heartsEl=document.querySelector('#hearts'),spiritFill=document.querySelector('#spiritFill'),spiritValue=document.querySelector('#spiritValue'),scoreEl=document.querySelector('#score'),timerEl=document.querySelector('#timer'),toastEl=document.querySelector('#toast');
+let hudHp=-1,hudSpirit=-1,hudScore=-1,hudTimer=-1;
+function renderHearts(){heartsEl.innerHTML='';for(let i=0;i<5;i++){const d=document.createElement('i');d.className='heart'+(i<state.hp?' on':'');heartsEl.appendChild(d);}}
+function updateHud(){if(hudHp!==state.hp){renderHearts();hudHp=state.hp;}if(hudSpirit!==state.spirit){spiritFill.style.width=(state.spirit*10)+'%';spiritValue.textContent=state.spirit;hudSpirit=state.spirit;}if(hudScore!==state.score){scoreEl.textContent=String(state.score).padStart(6,'0');hudScore=state.score;}const secs=Math.max(0,Math.ceil(state.timer));if(hudTimer!==secs){timerEl.textContent=secs;hudTimer=secs;}}
+function toast(msg){toastEl.textContent=msg;toastEl.style.opacity='1';state.toast=1.25;}
+
+// --- Web Audio synth FX + simple looping synthwave bassline ------------------
+let audioCtx=null,musicTimer=null,musicStep=0,masterGain=null;
+function initAudio(){
+  if(audioCtx)return;try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();masterGain=audioCtx.createGain();masterGain.gain.value=.28;masterGain.connect(audioCtx.destination);}catch(e){audioCtx=null;}
+}
+function tone(freq,duration,wave='sawtooth',gain=.12,slide=0){
+  if(!audioCtx)return;const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=wave;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(20,freq+slide),t+duration);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(masterGain);o.start(t);o.stop(t+duration+.03);
+}
+function noise(duration=.12,gain=.08,filter=1800){
+  if(!audioCtx)return;const n=Math.floor(audioCtx.sampleRate*duration),b=audioCtx.createBuffer(1,n,audioCtx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+  const src=audioCtx.createBufferSource(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();src.buffer=b;f.type='lowpass';f.frequency.value=filter;g.gain.value=gain;src.connect(f);f.connect(g);g.connect(masterGain);src.start();
+}
+function sfx(kind){if(!audioCtx)return;
+  if(kind==='slash'){noise(.11,.13,3200);tone(620,.13,'triangle',.08,900);}
+  if(kind==='hit'){tone(170,.18,'square',.14,-120);tone(840,.09,'sine',.08,-400);noise(.16,.1,2200);}
+  if(kind==='throw'){tone(920,.08,'square',.09,-450);noise(.07,.045,4500);}
+  if(kind==='jump'){tone(250,.1,'triangle',.08,260);}
+  if(kind==='land'){tone(95,.08,'sine',.06,-30);}
+  if(kind==='step'){tone(88,.045,'triangle',.025,-22);}
+  if(kind==='break'){tone(440,.13,'square',.08,500);tone(790,.18,'triangle',.08,250);}
+  if(kind==='damage'){tone(125,.28,'sawtooth',.15,-65);noise(.2,.08,900);}
+}
+function startMusic(){if(!audioCtx)return;stopMusic();const notes=[55,55,82.4,73.4,55,55,98,82.4,65.4,65.4,98,82.4,73.4,73.4,110,98];musicStep=0;
+  musicTimer=setInterval(()=>{if(!state.running||!audioCtx)return;const f=notes[musicStep%notes.length];tone(f,.24,'sawtooth',.045);if(musicStep%4===0)tone(f*2,.12,'triangle',.025);musicStep++;},230);
+}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}}
+
+// --- Input -------------------------------------------------------------------
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();keys[k]=true;
+  if(['arrowleft','arrowright','arrowup','arrowdown',' ','z','x','c'].includes(k))e.preventDefault();
+  if((k==='escape'||k==='p')&&state.running){pauseGame();}
+});
+addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
+function down(...list){return list.some(k=>keys[k]);}
+function resetInput(){for(const k in keys)keys[k]=false;prevJump=prevAttack=prevThrow=false;}
+
+function startGame(){
+  initAudio();if(audioCtx?.state==='suspended')audioCtx.resume();
+  // Full reset of gameplay actors and level objects.
+  for(const e of enemies){e.alive=true;e.model.visible=true;e.x=e.baseX;e.model.position.set(e.x,e.y,0);e.dir=Math.random()<.5?-1:1;e.throwCd=rand(1.7,3.4);}
+  projectiles.forEach(p=>scene.remove(p.mesh));projectiles.length=0;
+  pickups.forEach(p=>scene.remove(p.mesh));pickups.length=0;
+  lanterns.forEach(l=>{l.alive=true;l.group.visible=true;});
+  state.running=true;state.gameOver=false;state.score=0;state.hp=5;state.spirit=5;state.timer=180;state.hitStop=0;state.shake=0;
+  player.position.set(2,0,0);Object.assign(playerState,{vx:0,vy:0,onGround:true,wallCling:false,wallSide:0,facing:1,crouch:false,invuln:0,attackCd:0,attackTime:0,throwCd:0,anim:0,groundY:0,footTimer:0});
+  resetInput();overlay.classList.add('hidden');updateHud();startMusic();toast('MISSION START');
+}
+function finishGame(won=false){state.running=false;state.gameOver=true;stopMusic();overlay.classList.remove('hidden');
+  document.querySelector('.eyebrow').textContent=won?'MISSION COMPLETE':'MISSION FAILED';
+  document.querySelector('h1').innerHTML=won?'DESTINED <em>MEETING</em>':'GAME <em>OVER</em>';
+  document.querySelector('.subtitle').textContent=won?'ACT 1-1 CLEARED':'THE NIGHT CLAIMS ANOTHER';
+  introText.textContent=won?`The street is clear. Final score: ${String(state.score).padStart(6,'0')}.`:`Ryu has fallen. Final score: ${String(state.score).padStart(6,'0')}. Regroup and try again.`;
+  startBtn.textContent='Play Again';
+}
+function pauseGame(){state.running=false;stopMusic();resetInput();overlay.classList.remove('hidden');document.querySelector('.eyebrow').textContent='PAUSED';document.querySelector('h1').innerHTML='NIGHT <em>WATCH</em>';document.querySelector('.subtitle').textContent='ACT 1-1 · PAUSED';introText.textContent='The rain keeps falling. Resume the mission when ready.';startBtn.textContent='Resume Mission';}
+startBtn.addEventListener('click',()=>{
+  if(startBtn.textContent==='Resume Mission'){initAudio();if(audioCtx?.state==='suspended')audioCtx.resume();state.running=true;overlay.classList.add('hidden');startMusic();return;}
+  document.querySelector('.eyebrow').textContent='TECMO CLASSIC · NEO-NOIR REMASTER';
+  document.querySelector('h1').innerHTML='NINJA <em>GAIDEN</em>';
+  document.querySelector('.subtitle').textContent='Act 1-1 · Destined Meeting';
+  startGame();
+});
+
+// --- Gameplay helpers --------------------------------------------------------
+function hurtPlayer(){if(playerState.invuln>0||!state.running)return;state.hp--;playerState.invuln=1.15;playerState.vx=-playerState.facing*4;playerState.vy=5;state.shake=.28;burst(player.position.x,player.position.y+1,0,16,0xff6a8a);sfx('damage');updateHud();if(state.hp<=0)finishGame(false);}
+function throwShuriken(){if(playerState.throwCd>0||state.spirit<=0)return;state.spirit--;playerState.throwCd=.35;const mesh=makeShurikenMesh();mesh.position.set(player.position.x+playerState.facing*.75,player.position.y+1.38,.25);scene.add(mesh);projectiles.push({mesh,vx:playerState.facing*15,vy:.15,life:2.6,kind:'shuriken',owner:'player'});sfx('throw');updateHud();}
+function throwBomb(e){const mesh=new THREE.Mesh(new THREE.SphereGeometry(.24,8,6),bombMat);mesh.position.set(e.x+e.dir*.25,e.y+1.4,.1);scene.add(mesh);projectiles.push({mesh,vx:e.dir*4.2,vy:5.6,life:4,kind:'bomb',owner:'enemy'});}
+function attack(){if(playerState.attackCd>0)return;playerState.attackCd=.34;playerState.attackTime=.2;slashMesh.visible=slashGlow.visible=true;slashMesh.scale.set(playerState.facing,1,1);slashGlow.scale.set(playerState.facing,1,1);slashMesh.position.set(player.position.x+playerState.facing*.65,player.position.y+1.42,.55);slashGlow.position.copy(slashMesh.position);sfx('slash');
+  let hit=false;
+  for(const e of enemies){if(!e.alive)continue;const dx=e.x-player.position.x,dy=(e.y+1)-player.position.y;
+    if(Math.abs(dx)<1.65&&Math.abs(dy)<1.35&&dx*playerState.facing>-.35){e.alive=false;e.model.visible=false;burst(e.x,e.y+1.05,.2,28,0x8defff);burst(e.x,e.y+1.05,.18,9,0xff719f);state.score+=e.type==='bomb'?600:400;hit=true;}
+  }
+  for(const l of lanterns){if(l.alive&&Math.abs(l.x-player.position.x)<1.7&&Math.abs(l.y-(player.position.y+1.4))<1.5&&playerState.facing*(l.x-player.position.x)>-.25){l.alive=false;l.group.visible=false;dropPickup(l.x,l.y-.6);state.score+=150;burst(l.x,l.y,1.5,18,0xffbd68);sfx('break');hit=true;}}
+  if(hit){state.hitStop=.032;state.shake=.16;sfx('hit');updateHud();}
+}
+function updatePlayer(dt){
+  const left=down('a','arrowleft'),right=down('d','arrowright'),jump=down('z',' ','arrowup','w'),attackKey=down('x','j'),throwKey=down('c','k'),crouch=down('s','arrowdown');
+  const jumpPressed=jump&&!prevJump,attackPressed=attackKey&&!prevAttack,throwPressed=throwKey&&!prevThrow;
+  prevJump=jump;prevAttack=attackKey;prevThrow=throwKey;
+  const p=playerState; p.crouch=crouch; const wasClinging=p.wallCling;
+  if(left&&!right){p.vx=lerp(p.vx,-7.4,Math.min(1,dt*13));p.facing=-1;}else if(right&&!left){p.vx=lerp(p.vx,7.4,Math.min(1,dt*13));p.facing=1;}else p.vx=lerp(p.vx,0,Math.min(1,dt*(p.onGround?14:3.2)));
+  if(p.wallCling){p.vx=0;p.vy=Math.max(p.vy-10*dt,-1.1);if(jumpPressed){p.vx=p.wallSide*8.5;p.facing=p.wallSide;p.vy=10.4;p.wallCling=false;p.onGround=false;sfx('jump');} }
+  else if(jumpPressed&&(p.onGround||p.wallCling)){p.vy=10.8;p.onGround=false;sfx('jump');}
+  if(jump&&p.vy>0&&!p.wallCling)p.vy+=7.5*dt; // variable-height jump while held
+  if(!p.wallCling)p.vy-=25*dt;
+  if(attackPressed)attack();if(throwPressed)throwShuriken();
+  p.attackCd=Math.max(0,p.attackCd-dt);p.throwCd=Math.max(0,p.throwCd-dt);p.invuln=Math.max(0,p.invuln-dt);
+  const oldX=player.position.x,oldY=player.position.y,wasGrounded=p.onGround;
+  let nx=oldX+p.vx*dt,ny=oldY+p.vy*dt;
+  // Ground plane and elevated platform landing.
+  if(ny<=0){ny=0;p.vy=0;p.onGround=true;p.wallCling=false;}
+  else p.onGround=false;
+  if(p.vy<=0){for(const pl of platforms){const top=pl.y;if(oldX>pl.x-pl.w/2-.35&&oldX<pl.x+pl.w/2+.35&&oldY>=top-.1&&ny<=top){ny=top;p.vy=0;p.onGround=true;p.wallCling=false;}}}
+  // Solid vertical walls. The character remains on the z=0 gameplay plane.
+  p.wallCling=false;
+  for(const w of wallDefs){const edge=w.x;const close=Math.abs(nx-edge)<(w.w/2+.52);if(close&&ny<w.h-.15&&ny+1.9>.25){const side=oldX<edge?-1:1;nx=edge+side*(w.w/2+.42);if(!p.onGround&&((side<0&&p.vx>0)||(side>0&&p.vx<0)||(wasClinging&&!jumpPressed))){p.wallCling=true;p.wallSide=side;p.vy=Math.min(p.vy,0);}}}
+  nx=clamp(nx,-5,state.worldEnd);
+  player.position.set(nx,ny,0);p.groundY=ny;
+  // Animation and scarf wind.
+  const moving=Math.abs(p.vx)>.45;p.anim+=dt*(moving?13:3);
+  const u=player.userData;u.body.position.y=p.crouch?-.32:0;u.legL.rotation.z=moving?Math.sin(p.anim)*.62:lerp(u.legL.rotation.z,0,dt*8);u.legR.rotation.z=moving?Math.sin(p.anim+Math.PI)*.62:lerp(u.legR.rotation.z,0,dt*8);
+  u.armL.rotation.z=moving?Math.sin(p.anim+Math.PI)*.42:0;u.armR.rotation.z=moving?Math.sin(p.anim)*.42:0;
+  u.tail1.rotation.z=.18+Math.sin(performance.now()*.006)*.09-Math.abs(p.vx)*.025;u.tail2.rotation.z=-.18+Math.sin(performance.now()*.005+1)*.1-Math.abs(p.vx)*.035;
+  player.rotation.y=p.facing===1?Math.PI/2:-Math.PI/2; // rotate the ninja into a readable side-on profile
+  player.position.z=0;
+  if(p.attackTime>0){p.attackTime-=dt;if(p.attackTime<=0)slashMesh.visible=slashGlow.visible=false;}
+  if(p.invuln>0)player.visible=Math.floor(p.invuln*15)%2===0;else player.visible=true;
+  if(p.onGround&&moving){p.footTimer-=dt;if(p.footTimer<=0){sfx('step');p.footTimer=.34;}}else p.footTimer=0;
+  if(!wasGrounded&&p.onGround)sfx('land');
+  // Contact damage from patrols.
+  for(const e of enemies){if(e.alive&&Math.abs(e.x-nx)<.85&&Math.abs(e.y-ny)<1.35)hurtPlayer();}
+}
+
+function updateEnemies(dt){
+  for(const e of enemies){if(!e.alive)continue;
+    if(e.type==='knife'){
+      e.x+=e.dir*1.75*dt;if(e.x>e.baseX+e.range)e.dir=-1;if(e.x<e.baseX-e.range)e.dir=1;
+      // A patrol turns to face the player when close, then resumes its route.
+      if(Math.abs(player.position.x-e.x)<5)e.dir=player.position.x>e.x?1:-1;
+    }else{
+      e.throwCd-=dt;if(e.throwCd<=0&&Math.abs(player.position.x-e.x)<18){throwBomb(e);e.throwCd=rand(2.2,3.5);}
+      e.dir=player.position.x>e.x?1:-1;
+    }
+    e.model.position.x=e.x;e.model.position.z=0;e.model.rotation.y=e.dir===1?Math.PI/2:-Math.PI/2;
+    const u=e.model.userData;u.tail1.rotation.z=.18+Math.sin(performance.now()*.005+e.x)*.08;u.tail2.rotation.z=-.18+Math.cos(performance.now()*.005+e.x)*.08;
+    u.legL.rotation.z=Math.sin(performance.now()*.006+e.x)*.12;u.legR.rotation.z=-u.legL.rotation.z;
+  }
+}
+function updateProjectiles(dt){
+  for(let i=projectiles.length-1;i>=0;i--){const p=projectiles[i];p.life-=dt;p.vy-=p.kind==='bomb'?12*dt:0;p.mesh.position.x+=p.vx*dt;p.mesh.position.y+=p.vy*dt;
+    if(p.kind==='shuriken')p.mesh.rotation.z+=dt*19;
+    if(p.kind==='bomb'){p.mesh.rotation.x+=dt*5;if(p.mesh.position.y<=.25){burst(p.mesh.position.x,.18,.2,13,0xffa362);scene.remove(p.mesh);projectiles.splice(i,1);continue;}if(Math.abs(p.mesh.position.x-player.position.x)<.75&&p.mesh.position.y<player.position.y+1.8&&p.mesh.position.y>player.position.y-.2)hurtPlayer();}
+    else{
+      for(const e of enemies){if(e.alive&&Math.abs(p.mesh.position.x-e.x)<.75&&Math.abs(p.mesh.position.y-(e.y+1))<1.1){e.alive=false;e.model.visible=false;burst(e.x,e.y+1,.2,24,0x92eaff);state.score+=300;scene.remove(p.mesh);p.life=0;updateHud();break;}}
+    }
+    if(p.life<=0||p.mesh.position.x<-15||p.mesh.position.x>state.worldEnd+8){scene.remove(p.mesh);projectiles.splice(i,1);}
+  }
+}
+function updatePickups(dt){for(let i=pickups.length-1;i>=0;i--){const p=pickups[i];p.life-=dt;p.mesh.rotation.y+=dt*2.3;p.mesh.position.y=p.baseY+Math.sin(performance.now()*.004+i)*.13;
+    if(Math.abs(p.mesh.position.x-player.position.x)<.8&&Math.abs(p.mesh.position.y-(player.position.y+1))<1.2){state.spirit=Math.min(10,state.spirit+3);state.score+=100;scene.remove(p.mesh);pickups.splice(i,1);sfx('break');toast('SPIRITUAL STRENGTH +3');updateHud();continue;}
+    if(p.life<=0){scene.remove(p.mesh);pickups.splice(i,1);}
+  }}
+function updateRain(dt){
+  const px=player.position.x;
+  for(let i=0;i<RAIN_COUNT;i++){const j=i*3;rainPositions[j]-=2.8*dt;rainPositions[j+1]-=rand(11,17)*dt;rainPositions[j+2]+=.25*dt;
+    if(rainPositions[j+1]<-.1){rainPositions[j]=px+rand(-31,31);rainPositions[j+1]=rand(14,25);rainPositions[j+2]=rand(-8,10);}
+  }
+  rainGeom.attributes.position.needsUpdate=true;rain.position.x=0;
+  for(let i=0;i<240;i++){splashLife[i]-=dt;if(splashLife[i]<=0){splashLife[i]=rand(.15,.8);splashPositions[i*3]=px+rand(-22,22);splashPositions[i*3+1]=.02;splashPositions[i*3+2]=rand(-6,6);}else splashPositions[i*3+1]=.02+Math.sin((.8-splashLife[i])*20)*.025;}
+  splashGeom.attributes.position.needsUpdate=true;
+}
+
+// --- Main loop ---------------------------------------------------------------
+let last=performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  let dt=Math.min((now-last)/1000,.033);last=now;
+  // Render ambient animation even during start / pause.
+  updateRain(dt*.7);updateSparks(dt);
+  if(state.running){
+    if(state.hitStop>0){state.hitStop-=dt;dt=0;}
+    if(dt>0){state.timer-=dt;if(state.timer<=0){state.timer=0;finishGame(false);}
+      if(state.running){updatePlayer(dt);updateEnemies(dt);updateProjectiles(dt);updatePickups(dt);updateSparks(dt);if(player.position.x>=state.worldEnd-1)finishGame(true);}
+    }
+    state.shake=Math.max(0,state.shake-dt*1.8);if(state.toast>0){state.toast-=dt;if(state.toast<=0)toastEl.style.opacity='0';}
+    const targetX=player.position.x+4.2;camera.position.x=lerp(camera.position.x,targetX,Math.min(1,dt*3.2));
+    camera.position.y=lerp(camera.position.y,8.2+Math.max(0,player.position.y-2)*.18,Math.min(1,dt*2));
+    camera.lookAt(camera.position.x,2.25,0);
+    if(state.shake>0){camera.position.x+=rand(-1,1)*state.shake;camera.position.y+=rand(-1,1)*state.shake*.55;}
+    // Keep nearby architecture illuminated without adding lots of dynamic lights.
+    updateHud();
+  }else{
+    camera.position.x=lerp(camera.position.x,2,dt*.25);camera.lookAt(camera.position.x,2.1,0);
+  }
+  // Subtle pulsing neon, lanterns, and rain-lamp shimmer.
+  const t=now*.001;for(let i=0;i<streetLights.length;i++){streetLights[i].light.intensity=2.15+Math.sin(t*3+i)*.12;}
+  for(const l of lanterns)if(l.alive)l.group.rotation.z=Math.sin(t*1.7+l.x)*.035;
+  renderer.render(scene,camera);
+}
+requestAnimationFrame(frame);
+
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));});
+updateHud();
+</script>
+</body>
+</html>
